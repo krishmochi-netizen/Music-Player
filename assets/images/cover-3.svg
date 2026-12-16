@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#042f2e"/>
+      <stop offset="55%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.25"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="500" rx="28" fill="url(#bg)"/>
+  <circle cx="95" cy="95" r="140" fill="#22d3ee" fill-opacity="0.18"/>
+  <circle cx="420" cy="410" r="160" fill="#4f46e5" fill-opacity="0.28"/>
+  
+            <path d="M-20 240 C110 120, 220 310, 350 180 C420 110, 470 160, 520 130 L520 290 C380 350, 210 210, -20 330 Z" fill="#22d3ee" fill-opacity="0.38"/>
+            <path d="M-20 190 C120 90, 250 260, 390 140 C450 90, 490 110, 520 95" fill="none" stroke="#ffffff" stroke-width="3" stroke-opacity="0.5"/>
+            <circle cx="140" cy="120" r="3" fill="#fff"/><circle cx="360" cy="95" r="2.5" fill="#fff"/><circle cx="410" cy="210" r="2" fill="#fff"/>
+        
+  <text x="38" y="425" fill="#ffffff" fill-opacity="0.92" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="4">AURORA</text>
+  <text x="38" y="458" fill="#ffffff" fill-opacity="0.68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="6">DRIFT</text>
+</svg>

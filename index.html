@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AuraWave — Modern responsive Music Player web application built with HTML5, CSS3, and Vanilla JavaScript.">
+  <title>AuraWave — Modern Music Player</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/default-cover.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+              <defs>
+                <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a855f7"/>
+                  <stop offset="100%" stop-color="#3b82f6"/>
+                </linearGradient>
+              </defs>
+              <circle cx="16" cy="16" r="14" fill="url(#brandGrad)"/>
+              <path d="M11 20V11.5L22 9.5V18" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="9.5" cy="20.5" r="2.5" fill="#fff"/>
+              <circle cx="20.5" cy="18.5" r="2.5" fill="#fff"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">AuraWave</span>
+            <span class="brand-tag">Hi-Fi Studio</span>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Library Views">
+        <p class="nav-label">Library</p>
+        <button class="nav-item active" type="button" data-view="all">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+            <span>All Songs</span>
+          </span>
+          <span id="count-all" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="favorites">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span>Favorites</span>
+          </span>
+          <span id="count-favorites" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="recent">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Recently Played</span>
+          </span>
+          <span id="count-recent" class="nav-badge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-preferences">
+        <p class="nav-label">Preferences</p>
+        <div class="pref-row">
+          <span class="pref-label">Autoplay</span>
+          <button id="sidebar-autoplay-toggle" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Toggle autoplay">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+        <div class="pref-row">
+          <span class="pref-label">Light Theme</span>
+          <button id="sidebar-theme-toggle" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle light and dark theme">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="sidebar-shortcuts-btn" class="shortcuts-trigger" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>
+          </svg>
+          <span>Keyboard Shortcuts</span>
+        </button>
+        <p class="privacy-note">Local playback only. Preferences saved locally.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Top Search & Quick Actions Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+
+          <div class="search-box" role="search">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search songs, artists, or albums..."
+              autocomplete="off"
+              aria-label="Search songs by title, artist, or album"
+            >
+            <button id="clear-search-btn" class="clear-search-btn hidden" type="button" aria-label="Clear search">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="top-bar-actions">
+          <button id="autoplay-pill-btn" class="pill-btn active" type="button" aria-pressed="true" title="Toggle Autoplay">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Autoplay: <strong id="autoplay-status-text">On</strong></span>
+          </button>
+
+          <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Switch theme" title="Toggle Dark / Light Theme">
+            <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+
+          <button id="shortcuts-btn" class="icon-btn" type="button" aria-label="Show keyboard shortcuts" title="Keyboard Shortcuts">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Quick Tabs -->
+      <div class="mobile-tabs" role="tablist" aria-label="Quick library tabs">
+        <button class="mobile-tab active" type="button" data-view="all">All Songs</button>
+        <button class="mobile-tab" type="button" data-view="favorites">Favorites</button>
+        <button class="mobile-tab" type="button" data-view="recent">Recent</button>
+      </div>
+
+      <!-- Friendly Error Banner -->
+      <div id="error-banner" class="error-banner hidden" role="alert" aria-live="assertive">
+        <div class="error-content">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="error-message">Unable to play this audio track.</span>
+        </div>
+        <div class="error-actions">
+          <button id="error-skip-btn" class="btn-subtle" type="button">Skip to Next</button>
+          <button id="error-dismiss-btn" class="icon-btn" type="button" aria-label="Dismiss error">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Now Playing Hero Card -->
+      <section class="now-playing-card" aria-label="Now Playing">
+        <div class="now-playing-glow" aria-hidden="true"></div>
+        <div class="now-playing-grid">
+          <div class="artwork-column">
+            <div id="artwork-frame" class="artwork-frame">
+              <img id="hero-cover" src="assets/images/cover-1.svg" alt="Album cover artwork">
+              <div class="artwork-pulse" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="track-details-column">
+            <div class="track-badge-row">
+              <span id="playback-status-badge" class="status-pill">
+                <span class="eq-mini" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+                <span id="playback-status-text">Ready to Play</span>
+              </span>
+              <span id="track-index-badge" class="index-pill">Track 1 of 8</span>
+            </div>
+
+            <div class="track-title-row">
+              <div>
+                <h1 id="hero-title" class="hero-title">Midnight Nebula</h1>
+                <p class="hero-subtitle">
+                  <span id="hero-artist">Synthwave Collective</span>
+                  <span class="meta-sep" aria-hidden="true">&bull;</span>
+                  <span id="hero-album">Orbital Dreams</span>
+                </p>
+              </div>
+              <div class="hero-quick-actions">
+                <button id="hero-favorite-btn" class="icon-btn favorite-btn" type="button" aria-label="Toggle favorite" title="Favorite Song">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                  </svg>
+                </button>
+                <button id="hero-restart-btn" class="icon-btn" type="button" aria-label="Restart current song" title="Restart Song">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="1 4 1 10 7 10"/>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Music Visualizer -->
+            <div class="visualizer-wrapper" aria-hidden="true">
+              <canvas id="visualizer-canvas" width="600" height="72"></canvas>
+            </div>
+
+            <!-- Hero Progress & Controls (Great for Mobile/Tablet + Desktop Sync) -->
+            <div class="hero-progress-wrap">
+              <span id="hero-current-time" class="time-label">0:00</span>
+              <div
+                id="hero-progress-bar"
+                class="progress-track"
+                role="slider"
+                tabindex="0"
+                aria-label="Seek playback position"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div id="hero-progress-fill" class="progress-fill">
+                  <span class="progress-thumb"></span>
+                </div>
+              </div>
+              <span id="hero-duration" class="time-label">0:00</span>
+            </div>
+
+            <div class="hero-controls">
+              <button id="hero-shuffle-btn" class="control-btn sm" type="button" aria-label="Toggle shuffle" title="Shuffle">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 3 21 3 21 8"/>
+                  <line x1="4" y1="20" x2="21" y2="3"/>
+                  <polyline points="21 16 21 21 16 21"/>
+                  <line x1="15" y1="15" x2="21" y2="21"/>
+                  <line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+              </button>
+
+              <button id="hero-prev-btn" class="control-btn" type="button" aria-label="Previous song" title="Previous (Left Arrow)">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                </svg>
+              </button>
+
+              <button id="hero-play-btn" class="play-primary-btn" type="button" aria-label="Play or pause" title="Play/Pause (Space)">
+                <svg class="icon-play" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                <svg class="icon-pause hidden" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                  <rect x="6" y="4" width="4" height="16" rx="1"/>
+                  <rect x="14" y="4" width="4" height="16" rx="1"/>
+                </svg>
+              </button>
+
+              <button id="hero-next-btn" class="control-btn" type="button" aria-label="Next song" title="Next (Right Arrow)">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M16 6h2v12h-2zm-10 12l8.5-6L6 6z"/>
+                </svg>
+              </button>
+
+              <button id="hero-repeat-btn" class="control-btn sm repeat-btn" type="button" aria-label="Toggle repeat mode" title="Repeat: Off">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"/>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                  <polyline points="7 23 3 19 7 15"/>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+                <span class="repeat-one-badge hidden">1</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recently Played Quick Strip -->
+      <section id="recent-strip-section" class="recent-strip-section hidden" aria-label="Recently Played Quick Access">
+        <div class="section-header compact">
+          <h2>Recently Played</h2>
+          <button id="view-all-recent-btn" class="text-link-btn" type="button">View all</button>
+        </div>
+        <div id="recent-strip" class="recent-strip"></div>
+      </section>
+
+      <!-- Playlist Section -->
+      <section class="playlist-section" aria-label="Playlist">
+        <div class="section-header">
+          <div>
+            <h2 id="playlist-heading">All Songs</h2>
+            <p id="playlist-subheading" class="section-subtitle">8 curated tracks ready to stream</p>
+          </div>
+          <div class="playlist-actions">
+            <button id="shuffle-play-btn" class="btn-gradient-sm" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"/>
+                <line x1="4" y1="20" x2="21" y2="3"/>
+                <polyline points="21 16 21 21 16 21"/>
+                <line x1="15" y1="15" x2="21" y2="21"/>
+                <line x1="4" y1="4" x2="9" y2="9"/>
+              </svg>
+              <span>Shuffle Play</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="playlist-table-header" aria-hidden="true">
+          <span>#</span>
+          <span>Title &amp; Artist</span>
+          <span class="col-album">Album</span>
+          <span class="col-duration">Duration</span>
+          <span class="col-fav">Like</span>
+        </div>
+
+        <ul id="playlist-container" class="playlist-list" role="list"></ul>
+
+        <div id="empty-state" class="empty-state hidden">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <h3 id="empty-title">No matching songs found</h3>
+          <p id="empty-description">Try a different search keyword or switch library views.</p>
+          <button id="reset-view-btn" class="btn-subtle" type="button">Show All Songs</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Music Control Bar -->
+    <footer class="player-bar" aria-label="Playback Controls">
+      <!-- Left: Current Song Mini Info -->
+      <div class="bar-track-info">
+        <img id="bar-cover" class="bar-cover" src="assets/images/cover-1.svg" alt="Current album cover">
+        <div class="bar-meta">
+          <p id="bar-title" class="bar-title">Midnight Nebula</p>
+          <p id="bar-artist" class="bar-artist">Synthwave Collective</p>
+        </div>
+        <button id="bar-favorite-btn" class="icon-btn favorite-btn" type="button" aria-label="Toggle favorite song" title="Favorite">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Center: Transport Controls + Progress Bar -->
+      <div class="bar-center">
+        <div class="bar-controls">
+          <button id="shuffle-btn" class="control-btn sm" type="button" aria-label="Toggle shuffle" title="Shuffle">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"/>
+              <line x1="4" y1="20" x2="21" y2="3"/>
+              <polyline points="21 16 21 21 16 21"/>
+              <line x1="15" y1="15" x2="21" y2="21"/>
+              <line x1="4" y1="4" x2="9" y2="9"/>
+            </svg>
+          </button>
+
+          <button id="prev-btn" class="control-btn" type="button" aria-label="Previous song" title="Previous (Left Arrow)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+            </svg>
+          </button>
+
+          <button id="restart-btn" class="control-btn sm" type="button" aria-label="Restart song" title="Restart Current Song">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            </svg>
+          </button>
+
+          <button id="play-pause-btn" class="play-primary-btn bar-play-btn" type="button" aria-label="Play or pause" title="Play/Pause (Space)">
+            <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+            <svg class="icon-pause hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1"/>
+              <rect x="14" y="4" width="4" height="16" rx="1"/>
+            </svg>
+          </button>
+
+          <button id="next-btn" class="control-btn" type="button" aria-label="Next song" title="Next (Right Arrow)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M16 6h2v12h-2zm-10 12l8.5-6L6 6z"/>
+            </svg>
+          </button>
+
+          <button id="repeat-btn" class="control-btn sm repeat-btn" type="button" aria-label="Toggle repeat mode" title="Repeat: Off">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"/>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+              <polyline points="7 23 3 19 7 15"/>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+            <span class="repeat-one-badge hidden">1</span>
+          </button>
+        </div>
+
+        <div class="bar-progress-wrap">
+          <span id="current-time" class="time-label">0:00</span>
+          <div
+            id="progress-bar"
+            class="progress-track"
+            role="slider"
+            tabindex="0"
+            aria-label="Playback progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="progress-fill" class="progress-fill">
+              <span class="progress-thumb"></span>
+            </div>
+          </div>
+          <span id="total-duration" class="time-label">0:00</span>
+        </div>
+      </div>
+
+      <!-- Right: Volume & Autoplay Controls -->
+      <div class="bar-volume-wrap">
+        <button id="autoplay-btn" class="control-btn sm active" type="button" aria-label="Toggle autoplay" aria-pressed="true" title="Autoplay: On">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+            <line x1="19" y1="5" x2="19" y2="19"/>
+          </svg>
+        </button>
+
+        <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute or unmute volume" title="Mute / Unmute">
+          <svg id="vol-icon-high" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <svg id="vol-icon-low" class="hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <svg id="vol-icon-muted" class="hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+
+        <input
+          id="volume-slider"
+          class="volume-slider"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.8"
+          aria-label="Volume control"
+        >
+        <span id="volume-percent" class="volume-percent">80%</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcuts-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="shortcuts-modal-title">Keyboard Shortcuts</h2>
+        <button id="close-modal-btn" class="icon-btn" type="button" aria-label="Close shortcuts dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="shortcuts-list">
+        <li><span>Play / Pause</span><kbd>Space</kbd></li>
+        <li><span>Next Song</span><kbd>&rarr;</kbd></li>
+        <li><span>Previous Song</span><kbd>&larr;</kbd></li>
+        <li><span>Increase Volume</span><kbd>&uarr;</kbd></li>
+        <li><span>Decrease Volume</span><kbd>&darr;</kbd></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- HTML5 Audio Element -->
+  <audio id="audio-player" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#170f2e"/>
+      <stop offset="55%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#3b82f6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.25"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="500" rx="28" fill="url(#bg)"/>
+  <circle cx="95" cy="95" r="140" fill="#3b82f6" fill-opacity="0.18"/>
+  <circle cx="420" cy="410" r="160" fill="#a855f7" fill-opacity="0.28"/>
+  
+            <rect x="95" y="95" width="310" height="310" rx="32" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"/>
+            <line x1="120" y1="310" x2="380" y2="310" stroke="#3b82f6" stroke-width="3" stroke-opacity="0.7"/>
+            <line x1="150" y1="340" x2="350" y2="340" stroke="#3b82f6" stroke-width="2" stroke-opacity="0.5"/>
+            <circle cx="250" cy="200" r="74" fill="url(#glow)"/>
+        
+  <text x="38" y="425" fill="#ffffff" fill-opacity="0.92" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="4">NEON</text>
+  <text x="38" y="458" fill="#ffffff" fill-opacity="0.68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="6">RAIN</text>
+</svg>

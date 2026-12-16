@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f1235"/>
+      <stop offset="55%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#fb7185" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.25"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="500" rx="28" fill="url(#bg)"/>
+  <circle cx="95" cy="95" r="140" fill="#fb7185" fill-opacity="0.18"/>
+  <circle cx="420" cy="410" r="160" fill="#7c3aed" fill-opacity="0.28"/>
+  
+            <circle cx="250" cy="220" r="86" fill="url(#glow)"/>
+            <path d="M0 295 L500 295 L500 500 L0 500 Z" fill="#1f1235" fill-opacity="0.72"/>
+            <path d="M60 325 Q250 300 440 325" fill="none" stroke="#fb7185" stroke-width="3" stroke-opacity="0.65"/>
+        
+  <text x="38" y="425" fill="#ffffff" fill-opacity="0.92" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="4">GOLDEN</text>
+  <text x="38" y="458" fill="#ffffff" fill-opacity="0.68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="6">HOUR</text>
+</svg>
